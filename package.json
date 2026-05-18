@@ -1,0 +1,10 @@
+{
+  "name": "show-case-effect",
+  "homepage": "https://holmes-ai.github.io/Show-case-effect/",
+  "scripts": {
+    "deploy": "gh-pages -d ."
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

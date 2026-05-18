@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		line.letterElements = Array.from({ length: 15 }, () => {
 			const el = document.createElement('div')
 			el.className = 'letter'
-			el.textContent = ['W', 'O', 'R', 'K'][i]
+			el.textContent = ['I', 'B', 'R', 'A'][i]
 			textContainer.appendChild(el)
 			letterPositions.set(el, {
 				current: { x: 0, y: 0 },
@@ -177,4 +177,129 @@ document.addEventListener('DOMContentLoaded', () => {
 		lettersRenderer.setSize(window.innerWidth, window.innerHeight)
 		updateTargetPositions(ScrollTrigger.getAll()[0]?.progress || 0)
 	})
+})
+const modal = document.querySelector('.image-modal')
+const modalImg = document.querySelector('.image-modal img')
+const modalTitle = document.querySelector('.modal-info h2')
+const modalText = document.querySelector('.modal-info p')
+
+const ferrariData = [
+   {
+      title: "Ferrari F80",
+      text: "An aggressive hypercar engineered for pure adrenaline, combining futuristic aerodynamics with timeless Ferrari DNA."
+   },
+
+   {
+      title: "Driver Focused Interior",
+      text: "Crafted with carbon fiber, ambient lighting, and race-inspired ergonomics to create a cockpit built for emotion and precision."
+   },
+
+   {
+      title: "Hybrid V12 Engine",
+      text: "Delivering over 1200 horsepower through advanced hybrid engineering, the Ferrari powertrain represents speed without compromise."
+   },
+
+   {
+      title: "Extreme Velocity",
+      text: "Engineered for unmatched acceleration and razor sharp handling at extreme speeds through every curve."
+   },
+
+   {
+      title: "Midnight Elegance",
+      text: "A cinematic fusion of rain, reflections, and Italian performance under the city lights."
+   }
+]
+
+document.querySelectorAll('.card-img img').forEach((img, index) => {
+
+   img.addEventListener('click', () => {
+
+      modal.classList.add('active')
+
+      modalImg.src = img.src
+
+      modalTitle.textContent = ferrariData[index].title
+
+      modalText.textContent = ferrariData[index].text
+   })
+})
+
+modal.addEventListener('click', () => {
+   modal.classList.remove('active')
+})
+const loader = document.querySelector('.loader')
+
+gsap.to('.loader-content h1', {
+   opacity:1,
+   y:0,
+   duration:1.2,
+   ease:'power3.out'
+})
+
+gsap.to('.loader-content p', {
+   opacity:1,
+   y:0,
+   duration:1,
+   delay:0.4,
+   ease:'power3.out'
+})
+
+setTimeout(() => {
+
+   gsap.to('.loader', {
+      opacity:0,
+      duration:1.5,
+      ease:'power3.inOut',
+      onComplete:() => {
+         loader.classList.add('hide')
+      }
+   })
+
+}, 500)
+document.querySelectorAll('.card').forEach(card => {
+
+   card.addEventListener('mousemove', (e) => {
+
+      const rect = card.getBoundingClientRect()
+
+      const x = e.clientX - rect.left
+      const y = e.clientY - rect.top
+
+      const centerX = rect.width / 2
+      const centerY = rect.height / 2
+
+      const rotateX = ((y - centerY) / centerY) * -8
+      const rotateY = ((x - centerX) / centerX) * 8
+
+      gsap.to(card, {
+         rotateX,
+         rotateY,
+         transformPerspective:1000,
+         duration:0.4,
+         ease:'power2.out'
+      })
+
+      gsap.to(card.querySelector('img'), {
+         scale:1.08,
+         duration:0.4
+      })
+
+   })
+
+   card.addEventListener('mouseleave', () => {
+
+      gsap.to(card, {
+         rotateX:0,
+         rotateY:0,
+         duration:0.6,
+         ease:'power3.out'
+      })
+
+      gsap.to(card.querySelector('img'), {
+         scale:1,
+         duration:0.6
+      })
+
+   })
+
 })
